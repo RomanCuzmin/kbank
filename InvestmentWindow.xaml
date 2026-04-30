@@ -1,0 +1,372 @@
+﻿<Window x:Class="BankApp.InvestmentsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Инвестиции — Modern Bank" 
+        Height="800" 
+        Width="1200"
+        MinHeight="600"
+        MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="260"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+
+		<!-- ==================== БОКОВАЯ ПАНЕЛЬ ==================== -->
+		<Border Grid.Column="0" 
+                Background="{StaticResource SidebarBrush}"
+                BorderBrush="#E2E8F0"
+                BorderThickness="0,0,1,0">
+			<Grid>
+				<Grid.RowDefinitions>
+					<RowDefinition Height="80"/>
+					<RowDefinition Height="*"/>
+					<RowDefinition Height="Auto"/>
+				</Grid.RowDefinitions>
+
+				<!-- Логотип -->
+				<StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+					<Border Width="40" Height="40" CornerRadius="12" Background="{StaticResource AccentGradient}" Margin="0,0,12,0">
+						<TextBlock Text="🏦" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+					</Border>
+					<StackPanel>
+						<TextBlock Text="Modern Bank" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+						<TextBlock Text="Инвестиции" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
+					</StackPanel>
+				</StackPanel>
+
+				<!-- Навигация -->
+				<StackPanel Grid.Row="1" Margin="0,20,0,0">
+					<Border Style="{StaticResource NavItem}">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Text="🏠" Width="24" Margin="12,0,12,0" VerticalAlignment="Center"/>
+							<TextBlock Text="Главная" VerticalAlignment="Center"/>
+						</StackPanel>
+					</Border>
+					<Border Style="{StaticResource NavItem}">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Text="📊" Width="24" Margin="12,0,12,0" VerticalAlignment="Center"/>
+							<TextBlock Text="Обзор" VerticalAlignment="Center"/>
+						</StackPanel>
+					</Border>
+					<Border Style="{StaticResource NavItem}">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Text="💳" Width="24" Margin="12,0,12,0" VerticalAlignment="Center"/>
+							<TextBlock Text="Счета" VerticalAlignment="Center"/>
+						</StackPanel>
+					</Border>
+					<Border Style="{StaticResource NavItem}">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Text="↔️" Width="24" Margin="12,0,12,0" VerticalAlignment="Center"/>
+							<TextBlock Text="Переводы" VerticalAlignment="Center"/>
+						</StackPanel>
+					</Border>
+					<Border Style="{StaticResource NavItem}">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Text="📱" Width="24" Margin="12,0,12,0" VerticalAlignment="Center"/>
+							<TextBlock Text="Платежи" VerticalAlignment="Center"/>
+						</StackPanel>
+					</Border>
+					<Border Style="{StaticResource NavItem}">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Text="💳" Width="24" Margin="12,0,12,0" VerticalAlignment="Center"/>
+							<TextBlock Text="Карты" VerticalAlignment="Center"/>
+						</StackPanel>
+					</Border>
+					<!-- Активный пункт - Инвестиции -->
+					<Border Style="{StaticResource ActiveNavItem}">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Text="📈" Width="24" Margin="12,0,12,0" VerticalAlignment="Center"/>
+							<TextBlock Text="Инвестиции" VerticalAlignment="Center" FontWeight="SemiBold"/>
+						</StackPanel>
+					</Border>
+					<Border Style="{StaticResource NavItem}">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Text="🏠" Width="24" Margin="12,0,12,0" VerticalAlignment="Center"/>
+							<TextBlock Text="Кредиты" VerticalAlignment="Center"/>
+						</StackPanel>
+					</Border>
+					<Border Style="{StaticResource NavItem}">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Text="⚙️" Width="24" Margin="12,0,12,0" VerticalAlignment="Center"/>
+							<TextBlock Text="Настройки" VerticalAlignment="Center"/>
+						</StackPanel>
+					</Border>
+				</StackPanel>
+
+				<!-- Профиль пользователя -->
+				<Border Grid.Row="2" Background="#F8FAFC" Margin="12" CornerRadius="12" Padding="12"
+                        BorderBrush="#E2E8F0" BorderThickness="1">
+					<Grid>
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="Auto"/>
+							<ColumnDefinition Width="*"/>
+						</Grid.ColumnDefinitions>
+						<Border Grid.Column="0" Width="40" Height="40" CornerRadius="20" Background="{StaticResource AccentGradient}">
+							<TextBlock Text="ИИ" Foreground="White" FontWeight="Bold" FontSize="14"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						</Border>
+						<StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+							<TextBlock Text="Иван Иванов" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+							<TextBlock Text="Премиум" FontSize="11" Foreground="{StaticResource PrimaryBrush}"/>
+						</StackPanel>
+					</Grid>
+				</Border>
+			</Grid>
+		</Border>
+
+		<!-- ==================== ОСНОВНАЯ ОБЛАСТЬ ==================== -->
+		<Border Grid.Column="1" Background="{StaticResource ContentBgBrush}">
+			<Grid>
+				<Grid.RowDefinitions>
+					<RowDefinition Height="80"/>
+					<RowDefinition Height="*"/>
+				</Grid.RowDefinitions>
+
+				<!-- Верхняя панель -->
+				<Border Grid.Row="0" Background="{StaticResource HeaderBgBrush}" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1">
+					<Grid Margin="30,0">
+						<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+							<TextBlock Text="Инвестиции" FontSize="24" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+							<Border Background="{StaticResource PrimaryLightBrush}" CornerRadius="20" Padding="10,4" Margin="16,0,0,0">
+								<StackPanel Orientation="Horizontal">
+									<Ellipse Width="8" Height="8" Fill="{StaticResource SuccessBrush}" Margin="0,0,6,0"/>
+									<TextBlock Text="Портфель активен" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource PrimaryBrush}"/>
+								</StackPanel>
+							</Border>
+						</StackPanel>
+						<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+							<Button Content="─" Style="{StaticResource MinimizeButton}" FontSize="16" FontWeight="Bold"/>
+							<Button Content="□" Style="{StaticResource WindowControlButton}" FontSize="14" Margin="4,0,0,0"/>
+							<Button Content="✕" Style="{StaticResource CloseButton}" Margin="4,0,0,0"/>
+						</StackPanel>
+					</Grid>
+				</Border>
+
+				<!-- Основной контент -->
+				<ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+					<Grid Margin="30">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="*"/>
+							<ColumnDefinition Width="380"/>
+						</Grid.ColumnDefinitions>
+
+						<!-- Левая часть: Обзор портфеля и активы -->
+						<StackPanel Grid.Column="0" Margin="0,0,16,0">
+							<!-- Карточка общей стоимости портфеля -->
+							<Border Style="{StaticResource DashboardCard}" Margin="0,0,0,16" Padding="24">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition Width="*"/>
+										<ColumnDefinition Width="Auto"/>
+									</Grid.ColumnDefinitions>
+									<StackPanel>
+										<TextBlock Text="Инвестиционный портфель" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}"/>
+										<TextBlock Text="1 850 000 ₽" FontSize="36" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,8,0,8"/>
+										<StackPanel Orientation="Horizontal">
+											<TextBlock Text="↑ 12.4%" Foreground="{StaticResource SuccessBrush}" FontWeight="SemiBold" FontSize="14"/>
+											<TextBlock Text=" с начала года" Foreground="{StaticResource TextSecondaryBrush}" FontSize="14" Margin="4,0,0,0"/>
+										</StackPanel>
+									</StackPanel>
+									<Border Grid.Column="1" Background="{StaticResource PrimaryLightBrush}" CornerRadius="12" Width="48" Height="48" VerticalAlignment="Top">
+										<TextBlock Text="📈" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+									</Border>
+								</Grid>
+							</Border>
+
+							<!-- График доходности (имитация) -->
+							<Border Style="{StaticResource DashboardCard}" Margin="0,0,0,16" Padding="24" Height="200">
+								<Grid>
+									<Grid.RowDefinitions>
+										<RowDefinition Height="Auto"/>
+										<RowDefinition Height="*"/>
+									</Grid.RowDefinitions>
+									<TextBlock Grid.Row="0" Text="Динамика портфеля" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,16"/>
+									<!-- Имитация графика через цветные полосы -->
+									<StackPanel Grid.Row="1" VerticalAlignment="Bottom">
+										<Grid Height="140">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition Width="*"/>
+												<ColumnDefinition Width="*"/>
+												<ColumnDefinition Width="*"/>
+												<ColumnDefinition Width="*"/>
+												<ColumnDefinition Width="*"/>
+												<ColumnDefinition Width="*"/>
+												<ColumnDefinition Width="*"/>
+												<ColumnDefinition Width="*"/>
+												<ColumnDefinition Width="*"/>
+												<ColumnDefinition Width="*"/>
+												<ColumnDefinition Width="*"/>
+												<ColumnDefinition Width="*"/>
+											</Grid.ColumnDefinitions>
+											<!-- Столбики разной высоты для имитации графика -->
+											<Border Grid.Column="0" Background="#DBEAFE" CornerRadius="4,4,0,0" Height="80" VerticalAlignment="Bottom" Margin="2,0"/>
+											<Border Grid.Column="1" Background="#DBEAFE" CornerRadius="4,4,0,0" Height="95" VerticalAlignment="Bottom" Margin="2,0"/>
+											<Border Grid.Column="2" Background="#93C5FD" CornerRadius="4,4,0,0" Height="70" VerticalAlignment="Bottom" Margin="2,0"/>
+											<Border Grid.Column="3" Background="#DBEAFE" CornerRadius="4,4,0,0" Height="110" VerticalAlignment="Bottom" Margin="2,0"/>
+											<Border Grid.Column="4" Background="#60A5FA" CornerRadius="4,4,0,0" Height="100" VerticalAlignment="Bottom" Margin="2,0"/>
+											<Border Grid.Column="5" Background="#93C5FD" CornerRadius="4,4,0,0" Height="120" VerticalAlignment="Bottom" Margin="2,0"/>
+											<Border Grid.Column="6" Background="#3B82F6" CornerRadius="4,4,0,0" Height="115" VerticalAlignment="Bottom" Margin="2,0"/>
+											<Border Grid.Column="7" Background="#60A5FA" CornerRadius="4,4,0,0" Height="130" VerticalAlignment="Bottom" Margin="2,0"/>
+											<Border Grid.Column="8" Background="#2563EB" CornerRadius="4,4,0,0" Height="125" VerticalAlignment="Bottom" Margin="2,0"/>
+											<Border Grid.Column="9" Background="#3B82F6" CornerRadius="4,4,0,0" Height="140" VerticalAlignment="Bottom" Margin="2,0"/>
+											<Border Grid.Column="10" Background="#2563EB" CornerRadius="4,4,0,0" Height="135" VerticalAlignment="Bottom" Margin="2,0"/>
+											<Border Grid.Column="11" Background="#1D4ED8" CornerRadius="4,4,0,0" Height="140" VerticalAlignment="Bottom" Margin="2,0"/>
+										</Grid>
+									</StackPanel>
+								</Grid>
+							</Border>
+
+							<!-- Список активов -->
+							<TextBlock Text="Ваши активы" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,20"/>
+
+							<!-- Актив 1 -->
+							<Border Style="{StaticResource DashboardCard}" Margin="0,0,0,12" Padding="20">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition Width="Auto"/>
+										<ColumnDefinition Width="*"/>
+										<ColumnDefinition Width="Auto"/>
+									</Grid.ColumnDefinitions>
+									<Border Grid.Column="0" Width="44" Height="44" CornerRadius="12" Background="#DBEAFE" Margin="0,0,14,0">
+										<TextBlock Text="📊" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+									</Border>
+									<StackPanel Grid.Column="1" VerticalAlignment="Center">
+										<TextBlock Text="Фонд «Технологии будущего»" FontWeight="SemiBold" FontSize="14"/>
+										<TextBlock Text="Акции • 120 шт." FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+									</StackPanel>
+									<StackPanel Grid.Column="2" VerticalAlignment="Center">
+										<TextBlock Text="480 000 ₽" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+										<TextBlock Text="+15.2%" FontSize="12" Foreground="{StaticResource SuccessBrush}" HorizontalAlignment="Right"/>
+									</StackPanel>
+								</Grid>
+							</Border>
+
+							<!-- Актив 2 -->
+							<Border Style="{StaticResource DashboardCard}" Margin="0,0,0,12" Padding="20">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition Width="Auto"/>
+										<ColumnDefinition Width="*"/>
+										<ColumnDefinition Width="Auto"/>
+									</Grid.ColumnDefinitions>
+									<Border Grid.Column="0" Width="44" Height="44" CornerRadius="12" Background="#D1FAE5" Margin="0,0,14,0">
+										<TextBlock Text="🏢" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+									</Border>
+									<StackPanel Grid.Column="1" VerticalAlignment="Center">
+										<TextBlock Text="Облигации «Газпром»" FontWeight="SemiBold" FontSize="14"/>
+										<TextBlock Text="Облигации • 200 шт." FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+									</StackPanel>
+									<StackPanel Grid.Column="2" VerticalAlignment="Center">
+										<TextBlock Text="620 000 ₽" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+										<TextBlock Text="+7.8%" FontSize="12" Foreground="{StaticResource SuccessBrush}" HorizontalAlignment="Right"/>
+									</StackPanel>
+								</Grid>
+							</Border>
+
+							<!-- Актив 3 -->
+							<Border Style="{StaticResource DashboardCard}" Margin="0,0,0,12" Padding="20">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition Width="Auto"/>
+										<ColumnDefinition Width="*"/>
+										<ColumnDefinition Width="Auto"/>
+									</Grid.ColumnDefinitions>
+									<Border Grid.Column="0" Width="44" Height="44" CornerRadius="12" Background="#FEF3C7" Margin="0,0,14,0">
+										<TextBlock Text="🌍" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+									</Border>
+									<StackPanel Grid.Column="1" VerticalAlignment="Center">
+										<TextBlock Text="ETF «Мировые рынки»" FontWeight="SemiBold" FontSize="14"/>
+										<TextBlock Text="Фонды • 85 шт." FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+									</StackPanel>
+									<StackPanel Grid.Column="2" VerticalAlignment="Center">
+										<TextBlock Text="420 000 ₽" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+										<TextBlock Text="+11.3%" FontSize="12" Foreground="{StaticResource SuccessBrush}" HorizontalAlignment="Right"/>
+									</StackPanel>
+								</Grid>
+							</Border>
+
+							<!-- Актив 4 -->
+							<Border Style="{StaticResource DashboardCard}" Padding="20">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition Width="Auto"/>
+										<ColumnDefinition Width="*"/>
+										<ColumnDefinition Width="Auto"/>
+									</Grid.ColumnDefinitions>
+									<Border Grid.Column="0" Width="44" Height="44" CornerRadius="12" Background="#FEE2E2" Margin="0,0,14,0">
+										<TextBlock Text="💎" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+									</Border>
+									<StackPanel Grid.Column="1" VerticalAlignment="Center">
+										<TextBlock Text="Золото (GLD)" FontWeight="SemiBold" FontSize="14"/>
+										<TextBlock Text="Металлы • 50 гр." FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+									</StackPanel>
+									<StackPanel Grid.Column="2" VerticalAlignment="Center">
+										<TextBlock Text="330 000 ₽" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+										<TextBlock Text="+5.6%" FontSize="12" Foreground="{StaticResource SuccessBrush}" HorizontalAlignment="Right"/>
+									</StackPanel>
+								</Grid>
+							</Border>
+						</StackPanel>
+
+						<!-- Правая часть: Предложения и советы -->
+						<StackPanel Grid.Column="1">
+							<TextBlock Text="Персональные предложения" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,20"/>
+
+							<!-- Предложение 1 -->
+							<Border Style="{StaticResource DashboardCard}" Margin="0,0,0,16" Padding="24">
+								<StackPanel>
+									<Border Width="44" Height="44" CornerRadius="12" Background="#DBEAFE" Margin="0,0,16,0">
+										<TextBlock Text="🚀" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+									</Border>
+									<TextBlock Text="IPO перспективных компаний" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+									<TextBlock Text="Участвуйте в первичных размещениях акций технологических компаний с потенциалом роста до 30%."
+                                             FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,16"/>
+									<Border Background="{StaticResource PrimaryLightBrush}" CornerRadius="8" Padding="12,10" HorizontalAlignment="Left">
+										<TextBlock Text="Узнать больше" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource PrimaryBrush}"/>
+									</Border>
+								</StackPanel>
+							</Border>
+
+							<!-- Предложение 2 -->
+							<Border Style="{StaticResource DashboardCard}" Margin="0,0,0,16" Padding="24">
+								<StackPanel>
+									<Border Width="44" Height="44" CornerRadius="12" Background="#D1FAE5" Margin="0,0,16,0">
+										<TextBlock Text="🛡️" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+									</Border>
+									<TextBlock Text="Структурные ноты с защитой капитала" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+									<TextBlock Text="100% защита вложений + потенциальная доходность до 12% годовых."
+                                             FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,16"/>
+									<Border Background="{StaticResource PrimaryLightBrush}" CornerRadius="8" Padding="12,10" HorizontalAlignment="Left">
+										<TextBlock Text="Подробнее" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource PrimaryBrush}"/>
+									</Border>
+								</StackPanel>
+							</Border>
+
+							<!-- Предложение 3 -->
+							<Border Style="{StaticResource DashboardCard}" Padding="24">
+								<StackPanel>
+									<Border Width="44" Height="44" CornerRadius="12" Background="#FEF3C7" Margin="0,0,16,0">
+										<TextBlock Text="📋" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+									</Border>
+									<TextBlock Text="Индивидуальный инвестиционный план" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+									<TextBlock Text="Ваш персональный консультант поможет составить план для достижения финансовых целей."
+                                             FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,16"/>
+									<Border Background="{StaticResource PrimaryLightBrush}" CornerRadius="8" Padding="12,10" HorizontalAlignment="Left">
+										<TextBlock Text="Записаться" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource PrimaryBrush}"/>
+									</Border>
+								</StackPanel>
+							</Border>
+						</StackPanel>
+					</Grid>
+				</ScrollViewer>
+			</Grid>
+		</Border>
+	</Grid>
+</Window>
